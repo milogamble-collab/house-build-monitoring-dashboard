@@ -1,0 +1,7 @@
+# Private project data: invoices, planning and complaint records, email links.
+# Kept on the working machine only; not for a public repository.
+private/
+.env
+*.env
+__pycache__/
+node_modules/

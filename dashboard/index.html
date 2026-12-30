@@ -1,0 +1,819 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .bm { font-family: var(--font-anthropic-sans); color: var(--color-fg); font-size: var(--cds-font-size-body); line-height: 1.45; }
+  .bm-head { margin-bottom: var(--cds-gap-lg); }
+  .bm-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 4px; }
+  .bm-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-md); }
+  .bm-take { margin: 0; max-width: 70ch; }
+  .bm-num { font-variant-numeric: tabular-nums; }
+  .bm-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--color-border-line); margin-bottom: var(--cds-gap-lg); }
+  .bm-tab { font: inherit; color: var(--color-fg-muted); background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 10px; cursor: pointer; margin-bottom: -1px; }
+  .bm-tab[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+  .bm-tab:focus-visible { outline: 2px solid var(--color-fg); outline-offset: -2px; }
+  .bm-sec { display: grid; gap: var(--cds-gap-lg); }
+  .bm-sec[hidden] { display: none; }
+  .bm-grid { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .bm-two { display: grid; gap: var(--cds-gap-lg); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .bm-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+  .bm-h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 4px; }
+  .bm-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-md); }
+  .bm-label { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 6px; }
+  .bm-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: 0; display: block; min-height: 1.2em; }
+  .bm-small { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 6px 0 0; }
+  .bm-chart { position: relative; min-height: 220px; }
+  .bm-chart-svg { display: block; width: 100%; }
+  .bm-axis { fill: var(--cds-text-secondary); font-size: 11px; font-family: var(--font-anthropic-sans); }
+  .bm-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: 6px; padding: 6px 8px; font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+  .bm-tip[hidden] { display: none; }
+  .bm-bars { display: grid; gap: 8px; min-height: 120px; }
+  .bm-bar-row { display: grid; grid-template-columns: minmax(90px, 32%) 1fr auto; gap: 8px; align-items: center; font-size: var(--cds-font-size-caption); }
+  .bm-bar-track { height: 12px; border-radius: 3px; background: var(--cds-chart-grid); overflow: hidden; }
+  .bm-bar-fill { height: 100%; border-radius: 3px; }
+  .bm-bar-val { font-variant-numeric: tabular-nums; text-align: right; }
+  .bm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; min-height: 40px; }
+  .bm-item { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid var(--color-border-line); }
+  .bm-item:last-child { border-bottom: 0; padding-bottom: 0; }
+  .bm-when { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bm-pill { display: inline-block; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+  .bm-pill-ok { color: var(--color-ok); border-color: var(--color-ok); }
+  .bm-pill-warn { color: var(--color-warn); border-color: var(--color-warn); }
+  .bm-pill-bad { color: var(--color-bad); border-color: var(--color-bad); }
+  .bm-apps { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); min-height: 80px; }
+  .bm-app { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); display: grid; gap: 6px; align-content: start; min-width: 0; background: var(--color-bg); }
+  .bm-app-top { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; justify-content: space-between; }
+  .bm-ref { font-weight: var(--cds-font-weight-medium); overflow-wrap: anywhere; }
+  .bm-meta { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0; }
+  .bm-p { margin: 0; overflow-wrap: anywhere; }
+  .bm-next { margin: 0; padding-left: 8px; border-left: 2px solid var(--color-warn); overflow-wrap: anywhere; }
+  .bm-a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .bm-scroll { overflow-x: auto; }
+  .bm-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); }
+  .bm-th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: 6px 10px 6px 0; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .bm-td { padding: 6px 10px 6px 0; border-bottom: 1px solid var(--color-border-line); vertical-align: top; overflow-wrap: anywhere; }
+  .bm-r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bm-nowrap { white-space: nowrap; }
+  .bm-wide { min-width: 200px; }
+  .bm-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-bottom: var(--cds-gap-md); font-size: var(--cds-font-size-caption); }
+  .bm-check { display: inline-flex; gap: 6px; align-items: center; }
+  .bm-gantt { display: grid; gap: 6px; min-height: 160px; position: relative; }
+  .bm-g-row { display: grid; grid-template-columns: minmax(120px, 30%) 1fr; gap: 10px; align-items: center; font-size: var(--cds-font-size-caption); }
+  .bm-g-label { min-width: 0; }
+  .bm-g-dates { color: var(--color-fg-muted); display: block; }
+  .bm-g-track { position: relative; height: 16px; background: var(--cds-chart-grid); border-radius: 3px; }
+  .bm-g-bar { position: absolute; top: 0; bottom: 0; border-radius: 3px; min-width: 3px; }
+  .bm-g-today { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 2px solid var(--cds-chart-reference); }
+  .bm-g-axis { position: relative; height: 16px; color: var(--cds-text-secondary); font-size: 11px; }
+  .bm-g-tick { position: absolute; top: 0; white-space: nowrap; }
+  .bm-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); padding: 0; list-style: none; }
+  .bm-key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .bm-k-done { background: var(--cds-chart-muted); }
+  .bm-k-live { background: var(--color-ok); }
+  .bm-k-block { background: var(--color-warn); }
+  .bm-k-plan { background: var(--color-fg-muted); opacity: .45; }
+  .bm-msg { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0; }
+  .bm-details { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .bm-details-body { margin: 8px 0 0; max-width: 80ch; }
+  @media (max-width: 520px) {
+    .bm-g-row { grid-template-columns: 1fr; gap: 3px; }
+    .bm-bar-row { grid-template-columns: 1fr auto; }
+    .bm-bar-track { grid-column: 1 / -1; grid-row: 2; }
+  }
+  @media print {
+    .bm-tabs, .bm-controls { display: none; }
+    .bm-sec { break-before: page; }
+    .bm-sec:first-of-type { break-before: auto; }
+  }
+</style>
+
+<div class="bm">
+  <header class="bm-head">
+    <h1 class="bm-title" id="title">11 Burford Close build monitor</h1>
+    <p class="bm-sub" id="subtitle">Christchurch, BH23 2QF · costs, planning, drawings and programme in one place</p>
+    <p class="bm-take" id="takeaway">Invoices found so far put <b class="bm-num dash-skeleton" data-draw="t-net" data-source="cost_totals" data-field="net" data-row="0">—</b> (ex VAT) against this site across <b class="bm-num dash-skeleton" data-draw="t-inv" data-source="cost_totals" data-field="invoices" data-row="0">—</b> invoices, with a further <b class="bm-num dash-skeleton" data-draw="t-up" data-source="upcoming_totals" data-field="total" data-row="0">—</b> known to be coming in and <b class="bm-num dash-skeleton" data-draw="t-open" data-source="open_totals" data-field="open" data-row="0">—</b> planning or council matters still needing action.</p>
+  </header>
+
+  <nav class="bm-tabs" role="tablist" aria-label="Sections" id="tabs">
+    <button class="bm-tab" type="button" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button class="bm-tab" type="button" role="tab" data-tab="costs" aria-selected="false">Costs</button>
+    <button class="bm-tab" type="button" role="tab" data-tab="planning" aria-selected="false">Planning &amp; council</button>
+    <button class="bm-tab" type="button" role="tab" data-tab="drawings" aria-selected="false">Drawings</button>
+    <button class="bm-tab" type="button" role="tab" data-tab="programme" aria-selected="false">Programme</button>
+    <button class="bm-tab" type="button" role="tab" data-tab="inbox" aria-selected="false">Inbox</button>
+  </nav>
+
+  <section class="bm-sec" id="overview" role="tabpanel">
+    <div class="bm-grid">
+      <div class="bm-card" id="stat-cost" data-embeddable>
+        <p class="bm-label">Cost to date, ex VAT</p>
+        <span class="bm-big dash-skeleton" data-draw="s-net" data-source="cost_totals" data-field="net" data-row="0">—</span>
+        <p class="bm-small"><span class="bm-num" data-draw="s-gross" data-source="cost_totals" data-field="gross" data-row="0">—</span> inc VAT · invoices dated <span data-draw="s-first" data-source="cost_totals" data-field="first" data-row="0">—</span> to <span data-draw="s-last" data-source="cost_totals" data-field="last" data-row="0">—</span></p>
+      </div>
+      <div class="bm-card" id="stat-unclear" data-embeddable>
+        <p class="bm-label">Labour days not yet pinned to a site</p>
+        <span class="bm-big dash-skeleton" data-draw="s-amb" data-source="cost_totals" data-field="ambiguous" data-row="0">—</span>
+        <p class="bm-small">Days booked as just “Burford” on labour invoices. They could be this job or Burford Road, so they are left out of the total.</p>
+      </div>
+      <div class="bm-card" id="stat-upcoming" data-embeddable>
+        <p class="bm-label">Coming in</p>
+        <span class="bm-big dash-skeleton" data-draw="s-up" data-source="upcoming_totals" data-field="total" data-row="0">—</span>
+        <p class="bm-small"><span class="bm-num" data-draw="s-upn" data-source="upcoming_totals" data-field="count" data-row="0">—</span> quotes, statements and unpaid items found in email</p>
+      </div>
+      <div class="bm-card" id="stat-open" data-embeddable>
+        <p class="bm-label">Needing action</p>
+        <span class="bm-big dash-skeleton" data-draw="s-open" data-source="open_totals" data-field="open" data-row="0">—</span>
+        <p class="bm-small">planning, complaint and council items with a next step · <span class="bm-num" data-draw="s-pending" data-source="open_totals" data-field="pending" data-row="0">—</span> applications awaiting a decision</p>
+      </div>
+    </div>
+
+    <div class="bm-two">
+      <div class="bm-card" id="attention" data-embeddable>
+        <h2 class="bm-h2">Needs attention</h2>
+        <p class="bm-note">Next steps taken from the planning, complaint and council records, soonest deadline first.</p>
+        <ul class="bm-list" data-draw="attention" data-source="open_items"></ul>
+      </div>
+      <div class="bm-card" id="recent" data-embeddable>
+        <h2 class="bm-h2">Latest events</h2>
+        <p class="bm-note">The most recent dated events across planning, council and site.</p>
+        <ul class="bm-list" data-draw="recent" data-source="events"></ul>
+      </div>
+    </div>
+
+    <div class="bm-card" id="chart-month-card" data-embeddable>
+      <h2 class="bm-h2">Cost by invoice month</h2>
+      <p class="bm-note">Net amounts attributed to 11 Burford Close, by the month on the invoice.</p>
+      <div class="bm-chart" data-draw="month-chart" data-source="cost_by_month"></div>
+    </div>
+  </section>
+
+  <section class="bm-sec" id="costs" role="tabpanel" hidden>
+    <div class="bm-two">
+      <div class="bm-card" id="chart-cat-card" data-embeddable>
+        <h2 class="bm-h2">Where the money has gone</h2>
+        <p class="bm-note">Net cost to date by category.</p>
+        <div class="bm-bars" data-draw="cat-bars" data-source="cost_by_category"></div>
+      </div>
+      <div class="bm-card" id="chart-sup-card" data-embeddable>
+        <h2 class="bm-h2">Biggest suppliers</h2>
+        <p class="bm-note">Net cost to date, top ten suppliers.</p>
+        <div class="bm-bars" data-draw="sup-bars" data-source="cost_by_supplier"></div>
+      </div>
+    </div>
+
+    <div class="bm-card" id="upcoming-card">
+      <h2 class="bm-h2">Costs coming in</h2>
+      <p class="bm-note">Quotes, orders, statements and unpaid invoices found in email. “Site share unclear” means the document covers more than this job.</p>
+      <div class="bm-scroll">
+        <table class="bm-table" data-source="upcoming" data-row-key="id">
+          <thead><tr>
+            <th class="bm-th" data-field="supplier">Supplier</th>
+            <th class="bm-th" data-field="item">What for</th>
+            <th class="bm-th bm-r" data-field="amount">Amount</th>
+            <th class="bm-th" data-field="basis">Basis</th>
+            <th class="bm-th" data-field="status">Status</th>
+            <th class="bm-th" data-field="date">Dated</th>
+            <th class="bm-th" data-field="certainty">Certainty</th>
+            <th class="bm-th" data-field="link">Source</th>
+          </tr></thead>
+          <tbody data-draw="upcoming-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="bm-card" id="ledger-card">
+      <h2 class="bm-h2">Invoice ledger</h2>
+      <p class="bm-note">Every invoice found for this site in the Dext backups, newest first. “Site net” is the part of the invoice attributed to 11 Burford Close.</p>
+      <div class="bm-controls">
+        <label class="bm-check">Category <select class="dash-select" data-draw="cat-select" aria-label="Category" data-source="cost_by_category"></select></label>
+        <span class="bm-msg">Showing <span class="bm-num" data-draw="ledger-count" data-source="costs">—</span> invoices, <span class="bm-num" data-draw="ledger-sum" data-source="costs" data-field="net">—</span> net</span>
+      </div>
+      <div class="bm-scroll">
+        <table class="bm-table" data-source="costs" data-row-key="id">
+          <thead><tr>
+            <th class="bm-th" data-field="date">Date</th>
+            <th class="bm-th" data-field="supplier">Supplier</th>
+            <th class="bm-th" data-field="category">Category</th>
+            <th class="bm-th" data-field="description">Description</th>
+            <th class="bm-th bm-r" data-field="net">Site net</th>
+            <th class="bm-th bm-r" data-field="gross">Site gross</th>
+            <th class="bm-th bm-r" data-field="ambiguous_net">Unpinned</th>
+            <th class="bm-th" data-field="link">Invoice</th>
+          </tr></thead>
+          <tbody data-draw="ledger-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="bm-sec" id="planning" role="tabpanel" hidden>
+    <div class="bm-card" id="apps-card">
+      <h2 class="bm-h2">Planning applications and appeal</h2>
+      <p class="bm-note">Every application found for the address, newest first.</p>
+      <div class="bm-apps" data-draw="apps" data-source="planning"></div>
+    </div>
+    <div class="bm-card" id="matters-card">
+      <h2 class="bm-h2">Complaints and other council matters</h2>
+      <p class="bm-note">Complaints, dropped kerb, building control and anything else with a reference.</p>
+      <div class="bm-apps" data-draw="matters" data-source="matters"></div>
+    </div>
+    <div class="bm-card" id="timeline-card">
+      <h2 class="bm-h2">Timeline</h2>
+      <p class="bm-note">All dated events, newest first.</p>
+      <div class="bm-scroll">
+        <table class="bm-table" data-source="events" data-row-key="id">
+          <thead><tr>
+            <th class="bm-th" data-field="date">Date</th>
+            <th class="bm-th" data-field="category">Area</th>
+            <th class="bm-th" data-field="event">Event</th>
+          </tr></thead>
+          <tbody data-draw="events-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="bm-sec" id="drawings" role="tabpanel" hidden>
+    <div class="bm-card" id="drawings-card">
+      <h2 class="bm-h2">Drawing and document register</h2>
+      <p class="bm-note">Drawings and reports found as email attachments, with the latest revision of each flagged as current.</p>
+      <div class="bm-controls">
+        <label class="bm-check"><input type="checkbox" id="current-only" checked> Current revisions only</label>
+        <label class="bm-check">Type <select class="dash-select" data-draw="disc-select" aria-label="Type" data-source="drawings"></select></label>
+        <span class="bm-msg">Showing <span class="bm-num" data-draw="drawings-count" data-source="drawings">—</span></span>
+      </div>
+      <div class="bm-scroll">
+        <table class="bm-table" data-source="drawings" data-row-key="id">
+          <thead><tr>
+            <th class="bm-th" data-field="number">Number</th>
+            <th class="bm-th" data-field="title">Title</th>
+            <th class="bm-th" data-field="revision">Rev</th>
+            <th class="bm-th" data-field="date">Issued</th>
+            <th class="bm-th" data-field="issued_by">By</th>
+            <th class="bm-th" data-field="purpose">Purpose</th>
+            <th class="bm-th" data-field="relates_to">Relates to</th>
+            <th class="bm-th" data-field="current">Current</th>
+            <th class="bm-th" data-field="link">Source</th>
+          </tr></thead>
+          <tbody data-draw="drawings-body"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="bm-card" id="team-card">
+      <h2 class="bm-h2">Project team</h2>
+      <p class="bm-note">Who is involved, from the correspondence.</p>
+      <div class="bm-scroll">
+        <table class="bm-table" data-source="team" data-row-key="id">
+          <thead><tr>
+            <th class="bm-th" data-field="role">Role</th>
+            <th class="bm-th" data-field="name">Name</th>
+            <th class="bm-th" data-field="company">Company</th>
+          </tr></thead>
+          <tbody data-draw="team-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="bm-sec" id="programme" role="tabpanel" hidden>
+    <div class="bm-card" id="gantt-card" data-embeddable>
+      <h2 class="bm-h2">Estimated programme</h2>
+      <p class="bm-note">An estimate, not a contractor’s programme: stages done are dated from invoices and emails, stages ahead use typical durations and assume the pending planning decision arrives on time. The vertical line is today.</p>
+      <ul class="bm-legend">
+        <li><span class="bm-key bm-k-done"></span>Done</li>
+        <li><span class="bm-key bm-k-live"></span>In progress</li>
+        <li><span class="bm-key bm-k-block"></span>Waiting on a decision</li>
+        <li><span class="bm-key bm-k-plan"></span>Planned</li>
+      </ul>
+      <div class="bm-gantt" data-draw="gantt" data-source="programme"></div>
+    </div>
+    <div class="bm-card" id="programme-table-card">
+      <h2 class="bm-h2">Stage by stage</h2>
+      <p class="bm-note">What each bar is based on.</p>
+      <div class="bm-scroll">
+        <table class="bm-table" data-source="programme" data-row-key="id">
+          <thead><tr>
+            <th class="bm-th" data-field="stage">Stage</th>
+            <th class="bm-th" data-field="start">Start</th>
+            <th class="bm-th" data-field="end">End</th>
+            <th class="bm-th" data-field="status">Status</th>
+            <th class="bm-th" data-field="basis">Based on</th>
+          </tr></thead>
+          <tbody data-draw="programme-body"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="bm-card" id="progress-card">
+      <h2 class="bm-h2">Evidence of progress on site</h2>
+      <p class="bm-note">Dated evidence from invoices and emails, newest first.</p>
+      <div class="bm-scroll">
+        <table class="bm-table" data-source="progress" data-row-key="id">
+          <thead><tr>
+            <th class="bm-th" data-field="date">Date</th>
+            <th class="bm-th" data-field="stage">Stage</th>
+            <th class="bm-th" data-field="event">What happened</th>
+            <th class="bm-th" data-field="link">Source</th>
+          </tr></thead>
+          <tbody data-draw="progress-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="bm-sec" id="inbox" role="tabpanel" hidden>
+    <div class="bm-card" id="mail-work-card">
+      <h2 class="bm-h2">Work email, live</h2>
+      <p class="bm-note">The latest Outlook emails with Burford in the subject, read from your mailbox each time this tab opens.</p>
+      <div class="bm-scroll">
+        <table class="bm-table" data-source="mail_outlook" data-row-key="n">
+          <thead><tr>
+            <th class="bm-th" data-field="received">Received</th>
+            <th class="bm-th" data-field="from">From</th>
+            <th class="bm-th" data-field="subject">Subject</th>
+            <th class="bm-th" data-field="summary">Preview</th>
+          </tr></thead>
+          <tbody data-draw="mail-outlook-body"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="bm-card" id="mail-council-card">
+      <h2 class="bm-h2">Council, Planning Portal and architect, live</h2>
+      <p class="bm-note">The latest Gmail threads about Burford from BCP Council, the Planning Portal, the Planning Inspectorate, Union Architecture and Chapman Lily Planning.</p>
+      <div class="bm-scroll">
+        <table class="bm-table" data-source="mail_gmail" data-row-key="n">
+          <thead><tr>
+            <th class="bm-th" data-field="received">Received</th>
+            <th class="bm-th" data-field="from">From</th>
+            <th class="bm-th" data-field="subject">Subject</th>
+            <th class="bm-th" data-field="summary">Preview</th>
+          </tr></thead>
+          <tbody data-draw="mail-gmail-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <details class="bm-details" id="notes">
+    <summary>How these figures were put together, and what is missing</summary>
+    <p class="bm-details-body">Costs come from invoice PDFs that Dext backs up to OneDrive for Parkway Developments Dorset. An invoice is counted only where the document itself names Burford Close; labour invoices are split day by day and only days written as “Burford Close” are counted. Days written as “Burford Road” belong to a different job and are excluded. Invoices that never mention the site, such as merchant account purchases, card payments and anything paid outside Dext, are not here, so the true spend is higher than the total shown. The Xero organisation connected to Claude is Christchurch Commercials Ltd, which does not hold these costs, so nothing is read from Xero.</p>
+    <p class="bm-details-body">Planning, complaint, drawing and progress records were read from Outlook and Gmail on the date shown in Sources and are a snapshot: they change only when the files are refreshed. The Inbox tab is the exception and reads live.</p>
+  </details>
+</div>
+
+<script>
+  /* ---------- helpers shared by the drawings ---------- */
+  const fmt0 = d3.format(',.0f');
+  const parseDay = d3.utcParse('%Y-%m-%d');
+  const fmtDay = d3.utcFormat('%-d %b %Y');
+  const fmtMonth = d3.utcFormat('%b %y');
+  window.bm = {
+    cat: '',
+    disc: '',
+    gbp(v) { return v === null || v === undefined || v === '' || isNaN(+v) ? '—' : '£' + fmt0(+v); },
+    day(s) { const d = parseDay(String(s || '').slice(0, 10)); return d ? fmtDay(d) : '—'; },
+    dt(s) { const d = new Date(s); return isNaN(d) ? '—' : fmtDay(d); },
+    rows(id) { const r = dash.data(id); return r.status === 'ok' && Array.isArray(r.data) ? r.data : null; },
+    el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = String(text); return e; },
+    mark(e, src, field, id) { e.setAttribute('data-source', src); e.setAttribute('data-field', field); e.setAttribute('data-where', 'id=' + encodeURIComponent(id)); return e; },
+    link(url, text) {
+      if (typeof url === 'string' && /^https?:\/\//.test(url)) { const a = bm.el('a', 'bm-a', text); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }
+      return bm.el('span', '', url ? text : '');
+    },
+    /* Fills el with a waiting or failure state; returns the rows when they are ready. */
+    ready(el, id, cols) {
+      const r = dash.data(id);
+      if (r.status === 'ok' && Array.isArray(r.data)) return r.data;
+      const words = r.status === 'error' || r.status === 'missing' ? 'This part didn’t load.' : (r.status === 'loading' ? 'Loading…' : '—');
+      if (el.tagName === 'TBODY') { const tr = bm.el('tr'); const td = bm.el('td', 'bm-td bm-msg', words); td.colSpan = cols || 1; tr.append(td); el.replaceChildren(tr); }
+      else if (el.tagName === 'SELECT') el.replaceChildren();
+      else el.replaceChildren(bm.el(el.tagName === 'UL' ? 'li' : 'p', 'bm-msg', words));
+      return null;
+    },
+    empty(el, words, cols) {
+      if (el.tagName === 'TBODY') { const tr = bm.el('tr'); const td = bm.el('td', 'bm-td bm-msg', words); td.colSpan = cols || 1; tr.append(td); el.replaceChildren(tr); }
+      else el.replaceChildren(bm.el(el.tagName === 'UL' ? 'li' : 'p', 'bm-msg', words));
+    },
+    pill(text) {
+      const t = String(text || '').toLowerCase();
+      let cls = '';
+      if (/approv|grant|allowed|lawful|done|paid|complete|upheld in full/.test(t)) cls = ' bm-pill-ok';
+      else if (/refus|dismiss|overdue|reject|not upheld/.test(t)) cls = ' bm-pill-bad';
+      else if (/pending|await|open|progress|submitted|valid|quoted|accepted|unpaid|waiting|stage/.test(t)) cls = ' bm-pill-warn';
+      return bm.el('span', 'bm-pill' + cls, text || 'Unknown');
+    }
+  };
+
+  /* ---------- live mail: turn each answer into rows ---------- */
+  dash.loader('mail_outlook', {
+    description: 'Keeps emails whose subject mentions Burford but not Burford Road, newest first.',
+    fn: ({answer, items}) => {
+      const list = (items && items.length ? items : (Array.isArray(answer) ? answer : [answer])).flat();
+      const rows = list
+        .filter((m) => m && m.subject && m.receivedDateTime && /burford/i.test(m.subject) && !/burford\s*(road|rd)\b/i.test(m.subject))
+        .map((m) => ({received: m.receivedDateTime, from: m.senderName || m.sender || '', subject: m.subject, summary: m.summary || '', link: m.webLink || ''}));
+      rows.sort((a, b) => (a.received < b.received ? 1 : -1));
+      return rows.map((r, i) => ({n: String(i + 1), ...r}));
+    }
+  });
+  dash.loader('mail_gmail', {
+    description: 'One row for each thread, from its most recent message, newest first.',
+    fn: ({answer}) => {
+      const threads = (answer && answer.threads) || [];
+      const plain = (s) => String(s || '').replace(/&#39;/g, '’').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+      const rows = threads.map((t) => {
+        const m = (t.messages && t.messages[t.messages.length - 1]) || {};
+        const names = m.addressDisplayNames || [];
+        const who = names.find((n) => String(n.emailAddress || '').toLowerCase() === String(m.sender || '').toLowerCase());
+        return {received: m.date || '', from: (who && who.displayName) || m.sender || '', subject: plain(m.subject), summary: plain(m.snippet), link: t.viewUrl || m.viewUrl || ''};
+      });
+      rows.sort((a, b) => (a.received < b.received ? 1 : -1));
+      return rows.map((r, i) => ({n: String(i + 1), ...r}));
+    }
+  });
+
+  /* ---------- calculations ---------- */
+  dash.calc('cost_totals', {
+    inputs: ['costs'],
+    title: 'Cost to date',
+    description: 'Totals of the invoice amounts attributed to 11 Burford Close.',
+    fn: (costs) => {
+      const sum = (f) => costs.reduce((t, r) => t + (Number(r[f]) || 0), 0);
+      const dates = costs.map((r) => r.date).filter(Boolean).sort();
+      return [{net: sum('net'), gross: sum('gross'), ambiguous: sum('ambiguous_net'), invoices: costs.length, first: dates[0] || '', last: dates[dates.length - 1] || ''}];
+    }
+  });
+  dash.calc('cost_by_category', {
+    inputs: ['costs'],
+    title: 'Cost by category',
+    description: 'Net site cost summed for each category.',
+    fn: (costs) => {
+      const by = {};
+      costs.forEach((r) => { by[r.category] = (by[r.category] || 0) + (Number(r.net) || 0); });
+      return Object.keys(by).map((category) => ({id: category, category, net: by[category]})).sort((a, b) => b.net - a.net);
+    }
+  });
+  dash.calc('cost_by_supplier', {
+    inputs: ['costs'],
+    title: 'Cost by supplier',
+    description: 'Net site cost summed for each supplier, ten largest.',
+    fn: (costs) => {
+      const by = {};
+      costs.forEach((r) => { by[r.supplier] = (by[r.supplier] || 0) + (Number(r.net) || 0); });
+      return Object.keys(by).map((supplier) => ({id: supplier, supplier, net: by[supplier]})).sort((a, b) => b.net - a.net).slice(0, 10);
+    }
+  });
+  dash.calc('cost_by_month', {
+    inputs: ['costs'],
+    title: 'Cost by invoice month',
+    description: 'Net site cost summed by the month of the invoice date.',
+    fn: (costs) => {
+      const by = {};
+      costs.forEach((r) => { const m = String(r.date || '').slice(0, 7); if (m) by[m] = (by[m] || 0) + (Number(r.net) || 0); });
+      return Object.keys(by).sort().map((month) => ({id: month, month, net: by[month]}));
+    }
+  });
+  dash.calc('upcoming_totals', {
+    inputs: ['upcoming'],
+    title: 'Costs coming in',
+    description: 'Sum of the amounts on quotes, statements and unpaid items, and how many there are.',
+    fn: (upcoming) => [{total: upcoming.reduce((t, r) => t + (Number(r.amount) || 0), 0), count: upcoming.length}]
+  });
+  dash.calc('open_items', {
+    inputs: ['planning', 'matters'],
+    title: 'Items needing action',
+    description: 'Planning and council records that have a next step, soonest deadline first.',
+    fn: (planning, matters) => {
+      const out = [];
+      planning.forEach((r) => { if (r.next_action) out.push({id: 'p-' + r.id, area: 'Planning', ref: r.ref, action: r.next_action, due: r.due || '', link: r.link || ''}); });
+      matters.forEach((r) => { if (r.next_action) out.push({id: 'm-' + r.id, area: r.kind, ref: r.ref, action: r.next_action, due: r.due || '', link: r.link || ''}); });
+      return out.sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999'));
+    }
+  });
+  dash.calc('open_totals', {
+    inputs: ['planning', 'matters'],
+    title: 'Open matters',
+    description: 'How many planning and council records have a next step, and how many applications are still pending.',
+    fn: (planning, matters) => [{
+      open: planning.filter((r) => r.next_action).length + matters.filter((r) => r.next_action).length,
+      pending: planning.filter((r) => /pending/i.test(r.decision || '')).length
+    }]
+  });
+
+  /* ---------- headline numbers ---------- */
+  const one = (name, src, field, show) => dash.draw(name, (el) => {
+    const rows = bm.rows(src);
+    el.textContent = rows && rows[0] ? show(rows[0][field]) : '—';
+    if (dash.data(src).status !== 'loading') el.classList.remove('dash-skeleton');
+  });
+  const count = (v) => (v === null || v === undefined ? '—' : fmt0(v));
+  one('t-net', 'cost_totals', 'net', bm.gbp);
+  one('t-inv', 'cost_totals', 'invoices', count);
+  one('t-up', 'upcoming_totals', 'total', bm.gbp);
+  one('t-open', 'open_totals', 'open', count);
+  one('s-net', 'cost_totals', 'net', bm.gbp);
+  one('s-gross', 'cost_totals', 'gross', bm.gbp);
+  one('s-first', 'cost_totals', 'first', bm.day);
+  one('s-last', 'cost_totals', 'last', bm.day);
+  one('s-amb', 'cost_totals', 'ambiguous', bm.gbp);
+  one('s-up', 'upcoming_totals', 'total', bm.gbp);
+  one('s-upn', 'upcoming_totals', 'count', count);
+  one('s-open', 'open_totals', 'open', count);
+  one('s-pending', 'open_totals', 'pending', count);
+
+  /* ---------- overview lists ---------- */
+  dash.draw('attention', (el) => {
+    const rows = bm.ready(el, 'open_items');
+    if (!rows) return;
+    if (!rows.length) return bm.empty(el, 'Nothing is waiting on you right now.');
+    el.replaceChildren(...rows.map((r) => {
+      const li = bm.el('li', 'bm-item');
+      li.append(bm.mark(bm.el('span', 'bm-when', r.due ? 'By ' + bm.day(r.due) : 'No date'), 'open_items', 'due', r.id));
+      const body = bm.el('div');
+      const head = bm.el('p', 'bm-meta');
+      head.append(bm.mark(bm.el('span', '', r.area), 'open_items', 'area', r.id), ' · ', bm.mark(bm.el('span', '', r.ref), 'open_items', 'ref', r.id));
+      body.append(head, bm.mark(bm.el('p', 'bm-p', r.action), 'open_items', 'action', r.id));
+      li.append(body);
+      return li;
+    }));
+  });
+  dash.draw('recent', (el) => {
+    const rows = bm.ready(el, 'events');
+    if (!rows) return;
+    if (!rows.length) return bm.empty(el, 'No dated events found yet.');
+    const latest = rows.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 7);
+    el.replaceChildren(...latest.map((r) => {
+      const li = bm.el('li', 'bm-item');
+      li.append(bm.mark(bm.el('span', 'bm-when', bm.day(r.date)), 'events', 'date', r.id));
+      const body = bm.el('div');
+      body.append(bm.mark(bm.el('p', 'bm-meta', r.category), 'events', 'category', r.id), bm.mark(bm.el('p', 'bm-p', r.event), 'events', 'event', r.id));
+      li.append(body);
+      return li;
+    }));
+  });
+
+  /* ---------- charts ---------- */
+  dash.draw('month-chart', (el) => {
+    const rows = bm.ready(el, 'cost_by_month');
+    if (!rows) return;
+    if (!rows.length) return bm.empty(el, 'No dated invoices yet.');
+    const w = Math.max(240, el.clientWidth || 320), h = 220, m = {t: 18, r: 8, b: 24, l: 46};
+    const x = d3.scaleBand().domain(rows.map((r) => r.month)).range([m.l, w - m.r]).padding(0.25);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.net) || 1]).nice(4).range([h - m.b, m.t]);
+    const svg = d3.create('svg').attr('class', 'bm-chart-svg').attr('viewBox', `0 0 ${w} ${h}`).attr('height', h)
+      .attr('role', 'img').attr('aria-label', 'Bar chart of net cost for 11 Burford Close by invoice month');
+    const ticks = y.ticks(4);
+    svg.append('g').selectAll('line').data(ticks).join('line')
+      .attr('x1', m.l).attr('x2', w - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d)).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').selectAll('text').data(ticks).join('text').attr('class', 'bm-axis')
+      .attr('x', m.l - 6).attr('y', (d) => y(d)).attr('dy', '0.32em').attr('text-anchor', 'end')
+      .text((d) => (d >= 1000 ? '£' + d3.format('~s')(d) : '£' + d));
+    const tip = bm.el('div', 'bm-tip'); tip.hidden = true;
+    const label = (r) => { const d = parseDay(r.month + '-01'); return d ? fmtMonth(d) : r.month; };
+    const every = Math.ceil(rows.length / Math.max(1, Math.floor((w - m.l - m.r) / 46)));
+    svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'bm-axis')
+      .attr('x', (r) => x(r.month) + x.bandwidth() / 2).attr('y', h - 6).attr('text-anchor', 'middle')
+      .text((r, i) => (i % every === 0 ? label(r) : ''));
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (r) => x(r.month)).attr('width', x.bandwidth())
+      .attr('y', (r) => y(r.net)).attr('height', (r) => Math.max(0, y(0) - y(r.net))).attr('rx', 2)
+      .style('fill', dash.colors[0])
+      .on('pointermove', (event, r) => {
+        tip.textContent = label(r) + ': ' + bm.gbp(r.net) + ' net';
+        tip.hidden = false;
+        const box = el.getBoundingClientRect();
+        const left = Math.min(Math.max(0, event.clientX - box.left + 10), box.width - tip.offsetWidth - 2);
+        tip.style.left = left + 'px';
+        tip.style.top = Math.max(0, event.clientY - box.top - 34) + 'px';
+      })
+      .on('pointerleave', () => { tip.hidden = true; });
+    if (x.bandwidth() >= 34) {
+      svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'bm-axis')
+        .attr('x', (r) => x(r.month) + x.bandwidth() / 2).attr('y', (r) => y(r.net) - 4).attr('text-anchor', 'middle')
+        .text((r) => (r.net >= 1000 ? '£' + d3.format('.2~s')(r.net) : '£' + fmt0(r.net)));
+    }
+    el.replaceChildren(svg.node(), tip);
+  });
+
+  const bars = (name, src, labelField) => dash.draw(name, (el) => {
+    const rows = bm.ready(el, src);
+    if (!rows) return;
+    if (!rows.length) return bm.empty(el, 'No costs found yet.');
+    const max = Math.max(1, ...rows.map((r) => r.net));
+    el.replaceChildren(...rows.map((r) => {
+      const row = bm.el('div', 'bm-bar-row');
+      const track = bm.el('div', 'bm-bar-track');
+      const fill = bm.el('div', 'bm-bar-fill');
+      fill.style.width = Math.max(1, (r.net / max) * 100) + '%';
+      fill.style.background = dash.colors[0];
+      track.append(fill);
+      row.append(bm.mark(bm.el('span', '', r[labelField]), src, labelField, r.id), track, bm.mark(bm.el('span', 'bm-bar-val', bm.gbp(r.net)), src, 'net', r.id));
+      return row;
+    }));
+  });
+  bars('cat-bars', 'cost_by_category', 'category');
+  bars('sup-bars', 'cost_by_supplier', 'supplier');
+
+  /* ---------- tables ---------- */
+  const tr = (key, cells) => { const row = bm.el('tr'); row.setAttribute('data-key', key); row.append(...cells); return row; };
+  const td = (text, cls) => bm.el('td', 'bm-td' + (cls ? ' ' + cls : ''), text === null || text === undefined ? '' : text);
+  const tdLink = (url, text) => { const c = bm.el('td', 'bm-td bm-nowrap'); c.append(bm.link(url, text)); return c; };
+
+  dash.draw('cat-select', (sel) => {
+    const rows = bm.rows('cost_by_category') || [];
+    sel.replaceChildren(new Option('All categories', ''), ...rows.map((r) => new Option(r.category)));
+    sel.value = rows.some((r) => r.category === bm.cat) ? bm.cat : '';
+    sel.onchange = () => { bm.cat = sel.value; dash.draw('ledger-body'); dash.draw('ledger-count'); dash.draw('ledger-sum'); };
+  });
+  const ledger = () => { const rows = bm.rows('costs'); return rows ? rows.filter((r) => !bm.cat || r.category === bm.cat) : null; };
+  dash.draw('ledger-count', (el) => { const rows = ledger(); el.textContent = rows ? fmt0(rows.length) : '—'; });
+  dash.draw('ledger-sum', (el) => { const rows = ledger(); el.textContent = rows ? bm.gbp(rows.reduce((t, r) => t + (Number(r.net) || 0), 0)) : '—'; });
+  dash.draw('ledger-body', (el) => {
+    if (!bm.ready(el, 'costs', 8)) return;
+    const rows = ledger().slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    if (!rows.length) return bm.empty(el, 'No invoices in this category.', 8);
+    el.replaceChildren(...rows.map((r) => tr(r.id, [
+      td(bm.day(r.date), 'bm-nowrap'), td(r.supplier), td(r.category), td(r.description, 'bm-wide'),
+      td(bm.gbp(r.net), 'bm-r'), td(bm.gbp(r.gross), 'bm-r'), td(Number(r.ambiguous_net) ? bm.gbp(r.ambiguous_net) : '', 'bm-r'),
+      tdLink(r.link, 'Open')
+    ])));
+  });
+  dash.draw('upcoming-body', (el) => {
+    const rows = bm.ready(el, 'upcoming', 8);
+    if (!rows) return;
+    if (!rows.length) return bm.empty(el, 'No quotes, statements or unpaid items found yet.', 8);
+    el.replaceChildren(...rows.map((r) => {
+      const status = bm.el('td', 'bm-td'); status.append(bm.pill(r.status));
+      return tr(r.id, [td(r.supplier), td(r.item, 'bm-wide'), td(bm.gbp(r.amount), 'bm-r'), td(r.basis), status, td(bm.day(r.date), 'bm-nowrap'), td(r.certainty), tdLink(r.link, 'Open')]);
+    }));
+  });
+  dash.draw('events-body', (el) => {
+    const rows = bm.ready(el, 'events', 3);
+    if (!rows) return;
+    if (!rows.length) return bm.empty(el, 'No dated events found yet.', 3);
+    el.replaceChildren(...rows.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)))
+      .map((r) => tr(r.id, [td(bm.day(r.date), 'bm-nowrap'), td(r.category, 'bm-nowrap'), td(r.event, 'bm-wide')])));
+  });
+
+  /* ---------- planning and council cards ---------- */
+  const card = (src, r, title, pillText, lines) => {
+    const c = bm.el('article', 'bm-app');
+    c.id = src + '-' + String(r.id).replace(/[^A-Za-z0-9_-]/g, '-');
+    const top = bm.el('div', 'bm-app-top');
+    top.append(bm.mark(bm.el('span', 'bm-ref', title.text), src, title.field, r.id));
+    const p = bm.pill(pillText.text); bm.mark(p, src, pillText.field, r.id); top.append(p);
+    c.append(top);
+    lines.forEach((l) => {
+      if (l.text === null || l.text === undefined || l.text === '') return;
+      const e = bm.el('p', l.cls || 'bm-p');
+      if (l.prefix) e.append(l.prefix);
+      e.append(bm.mark(bm.el('span', '', l.text), src, l.field, r.id));
+      c.append(e);
+    });
+    if (r.link && /^https?:\/\//.test(r.link)) { const p2 = bm.el('p', 'bm-meta'); p2.append(bm.link(r.link, 'Open the source email')); c.append(p2); }
+    return c;
+  };
+  dash.draw('apps', (el) => {
+    const rows = bm.ready(el, 'planning');
+    if (!rows) return;
+    if (!rows.length) return bm.empty(el, 'No planning applications found yet.');
+    el.replaceChildren(...rows.slice().sort((a, b) => String(b.sort || '').localeCompare(String(a.sort || ''))).map((r) => card('planning', r,
+      {text: r.ref, field: 'ref'}, {text: r.decision, field: 'decision'}, [
+        {text: r.type, field: 'type', cls: 'bm-meta'},
+        {text: r.description, field: 'description'},
+        {text: r.submitted ? bm.day(r.submitted) : '', field: 'submitted', cls: 'bm-meta', prefix: 'Submitted '},
+        {text: r.decision_date ? bm.day(r.decision_date) : '', field: 'decision_date', cls: 'bm-meta', prefix: 'Decided '},
+        {text: r.officer, field: 'officer', cls: 'bm-meta', prefix: 'Officer: '},
+        {text: r.status_now, field: 'status_now'},
+        {text: r.next_action, field: 'next_action', cls: 'bm-next', prefix: 'Next: '}
+      ])));
+  });
+  dash.draw('matters', (el) => {
+    const rows = bm.ready(el, 'matters');
+    if (!rows) return;
+    if (!rows.length) return bm.empty(el, 'No complaints or other council matters found yet.');
+    el.replaceChildren(...rows.map((r) => card('matters', r,
+      {text: r.ref, field: 'ref'}, {text: r.status, field: 'status'}, [
+        {text: r.kind, field: 'kind', cls: 'bm-meta'},
+        {text: r.about, field: 'about'},
+        {text: r.outcome, field: 'outcome'},
+        {text: r.amount ? bm.gbp(r.amount) : '', field: 'amount', cls: 'bm-meta', prefix: 'Amount: '},
+        {text: r.due ? bm.day(r.due) : '', field: 'due', cls: 'bm-meta', prefix: 'Deadline: '},
+        {text: r.next_action, field: 'next_action', cls: 'bm-next', prefix: 'Next: '}
+      ])));
+  });
+
+  /* ---------- drawings ---------- */
+  const drawingRows = () => {
+    const rows = bm.rows('drawings');
+    if (!rows) return null;
+    const only = document.querySelector('#current-only');
+    return rows.filter((r) => (!only || !only.checked || r.current === 'Yes') && (!bm.disc || r.discipline === bm.disc));
+  };
+  dash.draw('disc-select', (sel) => {
+    const rows = bm.rows('drawings') || [];
+    const kinds = Array.from(new Set(rows.map((r) => r.discipline).filter(Boolean))).sort();
+    sel.replaceChildren(new Option('All types', ''), ...kinds.map((k) => new Option(k)));
+    sel.value = kinds.includes(bm.disc) ? bm.disc : '';
+    sel.onchange = () => { bm.disc = sel.value; dash.draw('drawings-body'); dash.draw('drawings-count'); };
+  });
+  dash.draw('drawings-count', (el) => { const rows = drawingRows(); const all = bm.rows('drawings'); el.textContent = rows && all ? fmt0(rows.length) + ' of ' + fmt0(all.length) : '—'; });
+  dash.draw('drawings-body', (el) => {
+    if (!bm.ready(el, 'drawings', 9)) return;
+    const rows = drawingRows().slice().sort((a, b) => String(b.date).localeCompare(String(a.date)) || String(a.number).localeCompare(String(b.number)));
+    if (!rows.length) return bm.empty(el, 'No drawings match.', 9);
+    el.replaceChildren(...rows.map((r) => tr(r.id, [
+      td(r.number, 'bm-nowrap'), td(r.title, 'bm-wide'), td(r.revision, 'bm-nowrap'), td(bm.day(r.date), 'bm-nowrap'),
+      td(r.issued_by), td(r.purpose), td(r.relates_to), td(r.current), tdLink(r.link, 'Open')
+    ])));
+  });
+  document.querySelectorAll('#current-only').forEach((box) => box.addEventListener('change', () => { dash.draw('drawings-body'); dash.draw('drawings-count'); }));
+  dash.draw('team-body', (el) => {
+    const rows = bm.ready(el, 'team', 3);
+    if (!rows) return;
+    if (!rows.length) return bm.empty(el, 'No team members found yet.', 3);
+    el.replaceChildren(...rows.map((r) => tr(r.id, [td(r.role), td(r.name), td(r.company)])));
+  });
+
+  /* ---------- programme ---------- */
+  dash.draw('gantt', (el) => {
+    const rows = bm.ready(el, 'programme');
+    if (!rows) return;
+    const ok = rows.map((r) => ({...r, s: parseDay(r.start), e: parseDay(r.end)})).filter((r) => r.s && r.e);
+    if (!ok.length) return bm.empty(el, 'No programme stages yet.');
+    const t0 = d3.utcMonth.floor(d3.min(ok, (r) => r.s)), t1 = d3.utcMonth.ceil(d3.max(ok, (r) => r.e));
+    const pct = d3.scaleUtc().domain([t0, t1]).range([0, 100]);
+    const colour = (st) => (/done/i.test(st) ? ['var(--cds-chart-muted)', 1] : /progress/i.test(st) ? ['var(--color-ok)', 1] : /wait|block/i.test(st) ? ['var(--color-warn)', 1] : ['var(--color-fg-muted)', 0.45]);
+    const now = new Date();
+    const out = [];
+    const axisRow = bm.el('div', 'bm-g-row');
+    const axis = bm.el('div', 'bm-g-axis');
+    const months = d3.utcMonth.range(t0, t1);
+    const step = Math.ceil(months.length / Math.max(2, Math.floor((el.clientWidth || 320) * 0.65 / 52)));
+    months.forEach((d, i) => { if (i % step) return; const t = bm.el('span', 'bm-g-tick', fmtMonth(d)); t.style.left = pct(d) + '%'; axis.append(t); });
+    axisRow.append(bm.el('span', 'bm-g-label'), axis);
+    out.push(axisRow);
+    ok.forEach((r) => {
+      const row = bm.el('div', 'bm-g-row');
+      const label = bm.el('div', 'bm-g-label');
+      label.append(bm.mark(bm.el('span', '', r.stage), 'programme', 'stage', r.id));
+      const dates = bm.el('span', 'bm-g-dates');
+      dates.append(bm.mark(bm.el('span', '', bm.day(r.start)), 'programme', 'start', r.id), ' to ', bm.mark(bm.el('span', '', bm.day(r.end)), 'programme', 'end', r.id));
+      label.append(dates);
+      const track = bm.el('div', 'bm-g-track');
+      const bar = bm.el('div', 'bm-g-bar');
+      const [bg, op] = colour(r.status);
+      bar.style.left = pct(r.s) + '%'; bar.style.width = Math.max(0.6, pct(r.e) - pct(r.s)) + '%'; bar.style.background = bg; bar.style.opacity = op;
+      bar.setAttribute('aria-label', r.stage + ', ' + r.status + ', ' + bm.day(r.start) + ' to ' + bm.day(r.end));
+      track.append(bar);
+      if (now >= t0 && now <= t1) { const today = bm.el('div', 'bm-g-today'); today.style.left = pct(now) + '%'; track.append(today); }
+      row.append(label, track);
+      out.push(row);
+    });
+    el.replaceChildren(...out);
+  });
+  dash.draw('programme-body', (el) => {
+    const rows = bm.ready(el, 'programme', 5);
+    if (!rows) return;
+    if (!rows.length) return bm.empty(el, 'No programme stages yet.', 5);
+    el.replaceChildren(...rows.map((r) => {
+      const status = bm.el('td', 'bm-td'); status.append(bm.pill(r.status));
+      return tr(r.id, [td(r.stage), td(bm.day(r.start), 'bm-nowrap'), td(bm.day(r.end), 'bm-nowrap'), status, td(r.basis, 'bm-wide')]);
+    }));
+  });
+  dash.draw('progress-body', (el) => {
+    const rows = bm.ready(el, 'progress', 4);
+    if (!rows) return;
+    if (!rows.length) return bm.empty(el, 'No dated site evidence found yet.', 4);
+    el.replaceChildren(...rows.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)))
+      .map((r) => tr(r.id, [td(bm.day(r.date), 'bm-nowrap'), td(r.stage), td(r.event, 'bm-wide'), tdLink(r.link, 'Open')])));
+  });
+
+  /* ---------- live inbox ---------- */
+  const mail = (name, src) => dash.draw(name, (el) => {
+    const rows = bm.ready(el, src, 4);
+    if (!rows) return;
+    if (!rows.length) return bm.empty(el, 'No matching emails.', 4);
+    el.replaceChildren(...rows.map((r) => {
+      const subject = bm.el('td', 'bm-td bm-wide'); subject.append(bm.link(r.link, r.subject));
+      if (!subject.textContent) subject.textContent = r.subject;
+      return tr(r.n, [td(bm.dt(r.received), 'bm-nowrap'), td(r.from), subject, td(r.summary, 'bm-wide')]);
+    }));
+  });
+  mail('mail-outlook-body', 'mail_outlook');
+  mail('mail-gmail-body', 'mail_gmail');
+
+  /* ---------- tabs, links and printing ---------- */
+  const names = ['overview', 'costs', 'planning', 'drawings', 'programme', 'inbox'];
+  let current = 'overview';
+  const show = (name, link) => {
+    if (!names.includes(name)) return;
+    current = name;
+    document.querySelectorAll('.bm-sec').forEach((s) => { s.hidden = s.id !== name; });
+    document.querySelectorAll('.bm-tab').forEach((b) => { b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === name)); });
+    if (link) dash.setLink(name);
+  };
+  document.querySelectorAll('.bm-tab').forEach((b) => b.addEventListener('click', () => show(b.getAttribute('data-tab'), true)));
+  const start = (location.hash || '').replace('#', '');
+  if (names.includes(start)) show(start, false);
+  window.addEventListener('beforeprint', () => { document.querySelectorAll('.bm-sec').forEach((s) => { s.hidden = false; }); });
+  window.addEventListener('afterprint', () => show(current, false));
+</script>
