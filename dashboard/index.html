@@ -48,9 +48,9 @@
   .bm-next { margin: 0; padding-left: 8px; border-left: 2px solid var(--color-warn); overflow-wrap: anywhere; }
   .bm-a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   .bm-scroll { overflow-x: auto; }
-  .bm-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); }
+  .bm-table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: var(--cds-font-size-caption); }
   .bm-th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: 6px 10px 6px 0; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
-  .bm-td { padding: 6px 10px 6px 0; border-bottom: 1px solid var(--color-border-line); vertical-align: top; overflow-wrap: anywhere; }
+  .bm-td { padding: 6px 10px 6px 0; border-bottom: 1px solid var(--color-border-line); vertical-align: top; overflow-wrap: break-word; }
   .bm-r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .bm-nowrap { white-space: nowrap; }
   .bm-wide { min-width: 200px; }
@@ -89,8 +89,8 @@
 <div class="bm">
   <header class="bm-head">
     <h1 class="bm-title" id="title">11 Burford Close build monitor</h1>
-    <p class="bm-sub" id="subtitle">Christchurch, BH23 2QF · costs, planning, drawings and programme in one place</p>
-    <p class="bm-take" id="takeaway">Invoices found so far put <b class="bm-num dash-skeleton" data-draw="t-net" data-source="cost_totals" data-field="net" data-row="0">—</b> (ex VAT) against this site across <b class="bm-num dash-skeleton" data-draw="t-inv" data-source="cost_totals" data-field="invoices" data-row="0">—</b> invoices, with a further <b class="bm-num dash-skeleton" data-draw="t-up" data-source="upcoming_totals" data-field="total" data-row="0">—</b> known to be coming in and <b class="bm-num dash-skeleton" data-draw="t-open" data-source="open_totals" data-field="open" data-row="0">—</b> planning or council matters still needing action.</p>
+    <p class="bm-sub" id="subtitle">Christchurch, BH23 2QF · extension and loft conversion · costs, planning, drawings and programme in one place</p>
+    <p class="bm-take" id="takeaway">Invoices and receipts found so far tie <b class="bm-num dash-skeleton" data-draw="t-net" data-source="cost_totals" data-field="net" data-row="0">—</b> (ex VAT) to this site across <b class="bm-num dash-skeleton" data-draw="t-inv" data-source="cost_totals" data-field="invoices" data-row="0">—</b> documents, which is a floor and not the full spend. <b class="bm-num dash-skeleton" data-draw="t-up" data-source="upcoming_totals" data-field="total" data-row="0">—</b> is still to pay or committed, and <b class="bm-num dash-skeleton" data-draw="t-open" data-source="open_totals" data-field="open" data-row="0">—</b> planning or council matters need action or watching.</p>
   </header>
 
   <nav class="bm-tabs" role="tablist" aria-label="Sections" id="tabs">
@@ -110,19 +110,19 @@
         <p class="bm-small"><span class="bm-num" data-draw="s-gross" data-source="cost_totals" data-field="gross" data-row="0">—</span> inc VAT · invoices dated <span data-draw="s-first" data-source="cost_totals" data-field="first" data-row="0">—</span> to <span data-draw="s-last" data-source="cost_totals" data-field="last" data-row="0">—</span></p>
       </div>
       <div class="bm-card" id="stat-unclear" data-embeddable>
-        <p class="bm-label">Labour days not yet pinned to a site</p>
-        <span class="bm-big dash-skeleton" data-draw="s-amb" data-source="cost_totals" data-field="ambiguous" data-row="0">—</span>
-        <p class="bm-small">Days booked as just “Burford” on labour invoices. They could be this job or Burford Road, so they are left out of the total.</p>
+        <p class="bm-label">Possibly this site too</p>
+        <span class="bm-big dash-skeleton" data-draw="s-poss" data-source="cost_totals" data-field="possible" data-row="0">—</span>
+        <p class="bm-small">Left out of the total until confirmed: <span class="bm-num" data-draw="s-amb" data-source="cost_totals" data-field="ambiguous" data-row="0">—</span> on documents that say only “Burford” or show only this address, and <span class="bm-num" data-draw="s-road" data-source="cost_totals" data-field="road" data-row="0">—</span> of labour days booked as “Burford Road”.</p>
       </div>
       <div class="bm-card" id="stat-upcoming" data-embeddable>
-        <p class="bm-label">Coming in</p>
+        <p class="bm-label">Still to pay or committed, inc VAT</p>
         <span class="bm-big dash-skeleton" data-draw="s-up" data-source="upcoming_totals" data-field="total" data-row="0">—</span>
-        <p class="bm-small"><span class="bm-num" data-draw="s-upn" data-source="upcoming_totals" data-field="count" data-row="0">—</span> quotes, statements and unpaid items found in email</p>
+        <p class="bm-small"><span class="bm-num" data-draw="s-upn" data-source="upcoming_totals" data-field="count" data-row="0">—</span> unpaid invoices and accepted quotes, per the latest emails · <span class="bm-num" data-draw="s-unpriced" data-source="upcoming_totals" data-field="unpriced" data-row="0">—</span> more items have no price yet</p>
       </div>
       <div class="bm-card" id="stat-open" data-embeddable>
-        <p class="bm-label">Needing action</p>
+        <p class="bm-label">Needing action or watching</p>
         <span class="bm-big dash-skeleton" data-draw="s-open" data-source="open_totals" data-field="open" data-row="0">—</span>
-        <p class="bm-small">planning, complaint and council items with a next step · <span class="bm-num" data-draw="s-pending" data-source="open_totals" data-field="pending" data-row="0">—</span> applications awaiting a decision</p>
+        <p class="bm-small">planning, complaint and council items with a next step · <span class="bm-num" data-draw="s-pending" data-source="open_totals" data-field="pending" data-row="0">—</span> awaiting a planning decision</p>
       </div>
     </div>
 
@@ -141,7 +141,7 @@
 
     <div class="bm-card" id="chart-month-card" data-embeddable>
       <h2 class="bm-h2">Cost by invoice month</h2>
-      <p class="bm-note">Net amounts attributed to 11 Burford Close, by the month on the invoice.</p>
+      <p class="bm-note">Net amounts tied to 11 Burford Close, by the month on the invoice or receipt.</p>
       <div class="bm-chart" data-draw="month-chart" data-source="cost_by_month"></div>
     </div>
   </section>
@@ -161,18 +161,19 @@
     </div>
 
     <div class="bm-card" id="upcoming-card">
-      <h2 class="bm-h2">Costs coming in</h2>
-      <p class="bm-note">Quotes, orders, statements and unpaid invoices found in email. “Site share unclear” means the document covers more than this job.</p>
+      <h2 class="bm-h2">Owed, committed and expected</h2>
+      <p class="bm-note">Unpaid invoices, accepted quotes and costs that are on their way, from email. Most unpaid invoices are already in the ledger below, so do not add this table to the cost to date. Payment status is taken from the latest email, not from a bank or accounts system.</p>
       <div class="bm-scroll">
         <table class="bm-table" data-source="upcoming" data-row-key="id">
           <thead><tr>
+            <th class="bm-th" data-field="status">Status</th>
             <th class="bm-th" data-field="supplier">Supplier</th>
             <th class="bm-th" data-field="item">What for</th>
             <th class="bm-th bm-r" data-field="amount">Amount</th>
             <th class="bm-th" data-field="basis">Basis</th>
-            <th class="bm-th" data-field="status">Status</th>
-            <th class="bm-th" data-field="date">Dated</th>
-            <th class="bm-th" data-field="certainty">Certainty</th>
+            <th class="bm-th" data-field="due">Due</th>
+            <th class="bm-th" data-field="in_ledger">In ledger</th>
+            <th class="bm-th" data-field="detail">Detail</th>
             <th class="bm-th" data-field="link">Source</th>
           </tr></thead>
           <tbody data-draw="upcoming-body"></tbody>
@@ -182,7 +183,7 @@
 
     <div class="bm-card" id="ledger-card">
       <h2 class="bm-h2">Invoice ledger</h2>
-      <p class="bm-note">Every invoice found for this site in the Dext backups, newest first. “Site net” is the part of the invoice attributed to 11 Burford Close.</p>
+      <p class="bm-note">Every invoice and receipt found for this site, newest first. “Site net” is the part the document itself ties to 11 Burford Close; “Unpinned” and “Burford Road” are the parts left out of the total.</p>
       <div class="bm-controls">
         <label class="bm-check">Category <select class="dash-select" data-draw="cat-select" aria-label="Category" data-source="cost_by_category"></select></label>
         <span class="bm-msg">Showing <span class="bm-num" data-draw="ledger-count" data-source="costs">—</span> invoices, <span class="bm-num" data-draw="ledger-sum" data-source="costs" data-field="net">—</span> net</span>
@@ -197,6 +198,7 @@
             <th class="bm-th bm-r" data-field="net">Site net</th>
             <th class="bm-th bm-r" data-field="gross">Site gross</th>
             <th class="bm-th bm-r" data-field="ambiguous_net">Unpinned</th>
+            <th class="bm-th bm-r" data-field="road_net">Burford Road</th>
             <th class="bm-th" data-field="link">Invoice</th>
           </tr></thead>
           <tbody data-draw="ledger-body"></tbody>
@@ -235,7 +237,7 @@
   <section class="bm-sec" id="drawings" role="tabpanel" hidden>
     <div class="bm-card" id="drawings-card">
       <h2 class="bm-h2">Drawing and document register</h2>
-      <p class="bm-note">Drawings and reports found as email attachments, with the latest revision of each flagged as current.</p>
+      <p class="bm-note">Drawings, reports and decision notices found as email attachments. Drawing numbers are reused across applications, so “Current” means the latest issue for a scheme that is still live: read it with “Relates to”.</p>
       <div class="bm-controls">
         <label class="bm-check"><input type="checkbox" id="current-only" checked> Current revisions only</label>
         <label class="bm-check">Type <select class="dash-select" data-draw="disc-select" aria-label="Type" data-source="drawings"></select></label>
@@ -248,9 +250,10 @@
             <th class="bm-th" data-field="title">Title</th>
             <th class="bm-th" data-field="revision">Rev</th>
             <th class="bm-th" data-field="date">Issued</th>
-            <th class="bm-th" data-field="issued_by">By</th>
-            <th class="bm-th" data-field="purpose">Purpose</th>
             <th class="bm-th" data-field="relates_to">Relates to</th>
+            <th class="bm-th" data-field="purpose">Purpose</th>
+            <th class="bm-th" data-field="status">Status</th>
+            <th class="bm-th" data-field="change_note">Change</th>
             <th class="bm-th" data-field="current">Current</th>
             <th class="bm-th" data-field="link">Source</th>
           </tr></thead>
@@ -354,8 +357,8 @@
 
   <details class="bm-details" id="notes">
     <summary>How these figures were put together, and what is missing</summary>
-    <p class="bm-details-body">Costs come from invoice PDFs that Dext backs up to OneDrive for Parkway Developments Dorset. An invoice is counted only where the document itself names Burford Close; labour invoices are split day by day and only days written as “Burford Close” are counted. Days written as “Burford Road” belong to a different job and are excluded. Invoices that never mention the site, such as merchant account purchases, card payments and anything paid outside Dext, are not here, so the true spend is higher than the total shown. The Xero organisation connected to Claude is Christchurch Commercials Ltd, which does not hold these costs, so nothing is read from Xero.</p>
-    <p class="bm-details-body">Planning, complaint, drawing and progress records were read from Outlook and Gmail on the date shown in Sources and are a snapshot: they change only when the files are refreshed. The Inbox tab is the exception and reads live.</p>
+    <p class="bm-details-body">Costs come from the invoice PDFs that Dext backs up to OneDrive, plus planning and council fee receipts in email. A document is counted only where it names Burford Close itself; labour invoices are split day by day and only days written as “Burford Close” are counted. Days written as “Burford Road” or just “Burford”, and invoices that show only this address as the billing address, are held to one side until confirmed. Photographed receipts, merchant account purchases and anything paid outside Dext are not here, and no invoices were found for bricks, timber, roofing, windows, plumbing or electrics, so the true spend is higher than the total shown. Nothing is read from Xero, because the connected organisation does not hold these costs.</p>
+    <p class="bm-details-body">Planning, complaint, drawing and progress records were read from Outlook and Gmail on the date shown in Sources and are a snapshot: they change only when the files are refreshed. The Inbox tab is the exception and reads live. The programme is an estimate written for this page, not a contractor’s programme.</p>
   </details>
 </div>
 
@@ -395,20 +398,20 @@
     pill(text) {
       const t = String(text || '').toLowerCase();
       let cls = '';
-      if (/approv|grant|allowed|lawful|done|paid|complete|upheld in full/.test(t)) cls = ' bm-pill-ok';
-      else if (/refus|dismiss|overdue|reject|not upheld/.test(t)) cls = ' bm-pill-bad';
-      else if (/pending|await|open|progress|submitted|valid|quoted|accepted|unpaid|waiting|stage/.test(t)) cls = ' bm-pill-warn';
+      if (/refus|dismiss|overdue|reject|not upheld/.test(t)) cls = ' bm-pill-bad';
+      else if (/approv|grant|allowed|lawful|done|complete|nothing outstanding/.test(t)) cls = ' bm-pill-ok';
+      else if (/pending|await|open|progress|submitted|valid|quoted|accepted|unpaid|waiting|stage|committed|unknown|warning|objection|hold|plans requested/.test(t)) cls = ' bm-pill-warn';
       return bm.el('span', 'bm-pill' + cls, text || 'Unknown');
     }
   };
 
   /* ---------- live mail: turn each answer into rows ---------- */
   dash.loader('mail_outlook', {
-    description: 'Keeps emails whose subject mentions Burford but not Burford Road, newest first.',
+    description: 'Keeps emails whose subject mentions Burford, newest first.',
     fn: ({answer, items}) => {
       const list = (items && items.length ? items : (Array.isArray(answer) ? answer : [answer])).flat();
       const rows = list
-        .filter((m) => m && m.subject && m.receivedDateTime && /burford/i.test(m.subject) && !/burford\s*(road|rd)\b/i.test(m.subject))
+        .filter((m) => m && m.subject && m.receivedDateTime && /burford/i.test(m.subject))
         .map((m) => ({received: m.receivedDateTime, from: m.senderName || m.sender || '', subject: m.subject, summary: m.summary || '', link: m.webLink || ''}));
       rows.sort((a, b) => (a.received < b.received ? 1 : -1));
       return rows.map((r, i) => ({n: String(i + 1), ...r}));
@@ -434,11 +437,12 @@
   dash.calc('cost_totals', {
     inputs: ['costs'],
     title: 'Cost to date',
-    description: 'Totals of the invoice amounts attributed to 11 Burford Close.',
+    description: 'Totals of the amounts tied to 11 Burford Close, the amounts held to one side, and how many documents carry a counted amount.',
     fn: (costs) => {
-      const sum = (f) => costs.reduce((t, r) => t + (Number(r[f]) || 0), 0);
-      const dates = costs.map((r) => r.date).filter(Boolean).sort();
-      return [{net: sum('net'), gross: sum('gross'), ambiguous: sum('ambiguous_net'), invoices: costs.length, first: dates[0] || '', last: dates[dates.length - 1] || ''}];
+      const sum = (f) => Math.round(costs.reduce((t, r) => t + (Number(r[f]) || 0), 0) * 100) / 100;
+      const counted = costs.filter((r) => Number(r.net) > 0);
+      const dates = counted.map((r) => r.date).filter(Boolean).sort();
+      return [{net: sum('net'), gross: sum('gross'), ambiguous: sum('ambiguous_net'), road: sum('road_net'), possible: sum('ambiguous_net') + sum('road_net'), invoices: counted.length, first: dates[0] || '', last: dates[dates.length - 1] || ''}];
     }
   });
   dash.calc('cost_by_category', {
@@ -447,8 +451,8 @@
     description: 'Net site cost summed for each category.',
     fn: (costs) => {
       const by = {};
-      costs.forEach((r) => { by[r.category] = (by[r.category] || 0) + (Number(r.net) || 0); });
-      return Object.keys(by).map((category) => ({id: category, category, net: by[category]})).sort((a, b) => b.net - a.net);
+      costs.forEach((r) => { if (Number(r.net) > 0) by[r.category] = (by[r.category] || 0) + Number(r.net); });
+      return Object.keys(by).map((category) => ({id: category, category, net: Math.round(by[category] * 100) / 100})).sort((a, b) => b.net - a.net);
     }
   });
   dash.calc('cost_by_supplier', {
@@ -457,8 +461,8 @@
     description: 'Net site cost summed for each supplier, ten largest.',
     fn: (costs) => {
       const by = {};
-      costs.forEach((r) => { by[r.supplier] = (by[r.supplier] || 0) + (Number(r.net) || 0); });
-      return Object.keys(by).map((supplier) => ({id: supplier, supplier, net: by[supplier]})).sort((a, b) => b.net - a.net).slice(0, 10);
+      costs.forEach((r) => { if (Number(r.net) > 0) by[r.supplier] = (by[r.supplier] || 0) + Number(r.net); });
+      return Object.keys(by).map((supplier) => ({id: supplier, supplier, net: Math.round(by[supplier] * 100) / 100})).sort((a, b) => b.net - a.net).slice(0, 10);
     }
   });
   dash.calc('cost_by_month', {
@@ -467,15 +471,18 @@
     description: 'Net site cost summed by the month of the invoice date.',
     fn: (costs) => {
       const by = {};
-      costs.forEach((r) => { const m = String(r.date || '').slice(0, 7); if (m) by[m] = (by[m] || 0) + (Number(r.net) || 0); });
-      return Object.keys(by).sort().map((month) => ({id: month, month, net: by[month]}));
+      costs.forEach((r) => { const m = String(r.date || '').slice(0, 7); if (m && Number(r.net) > 0) by[m] = (by[m] || 0) + Number(r.net); });
+      return Object.keys(by).sort().map((month) => ({id: month, month, net: Math.round(by[month] * 100) / 100}));
     }
   });
   dash.calc('upcoming_totals', {
     inputs: ['upcoming'],
-    title: 'Costs coming in',
-    description: 'Sum of the amounts on quotes, statements and unpaid items, and how many there are.',
-    fn: (upcoming) => [{total: upcoming.reduce((t, r) => t + (Number(r.amount) || 0), 0), count: upcoming.length}]
+    title: 'Still to pay or committed',
+    description: 'Sum and number of the rows marked counted (unpaid invoices and accepted quotes), and how many other rows have no price yet.',
+    fn: (upcoming) => {
+      const counted = upcoming.filter((r) => r.counted === 'Yes');
+      return [{total: Math.round(counted.reduce((t, r) => t + (Number(r.amount) || 0), 0) * 100) / 100, count: counted.length, unpriced: upcoming.filter((r) => r.amount === null || r.amount === undefined || r.amount === '').length}];
+    }
   });
   dash.calc('open_items', {
     inputs: ['planning', 'matters'],
@@ -514,6 +521,9 @@
   one('s-first', 'cost_totals', 'first', bm.day);
   one('s-last', 'cost_totals', 'last', bm.day);
   one('s-amb', 'cost_totals', 'ambiguous', bm.gbp);
+  one('s-road', 'cost_totals', 'road', bm.gbp);
+  one('s-poss', 'cost_totals', 'possible', bm.gbp);
+  one('s-unpriced', 'upcoming_totals', 'unpriced', count);
   one('s-up', 'upcoming_totals', 'total', bm.gbp);
   one('s-upn', 'upcoming_totals', 'count', count);
   one('s-open', 'open_totals', 'open', count);
@@ -539,7 +549,8 @@
     const rows = bm.ready(el, 'events');
     if (!rows) return;
     if (!rows.length) return bm.empty(el, 'No dated events found yet.');
-    const latest = rows.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 7);
+    const today = new Date().toISOString().slice(0, 10);
+    const latest = rows.filter((r) => String(r.date) <= today).sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 12);
     el.replaceChildren(...latest.map((r) => {
       const li = bm.el('li', 'bm-item');
       li.append(bm.mark(bm.el('span', 'bm-when', bm.day(r.date)), 'events', 'date', r.id));
@@ -627,22 +638,22 @@
   dash.draw('ledger-count', (el) => { const rows = ledger(); el.textContent = rows ? fmt0(rows.length) : '—'; });
   dash.draw('ledger-sum', (el) => { const rows = ledger(); el.textContent = rows ? bm.gbp(rows.reduce((t, r) => t + (Number(r.net) || 0), 0)) : '—'; });
   dash.draw('ledger-body', (el) => {
-    if (!bm.ready(el, 'costs', 8)) return;
+    if (!bm.ready(el, 'costs', 9)) return;
     const rows = ledger().slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
-    if (!rows.length) return bm.empty(el, 'No invoices in this category.', 8);
+    if (!rows.length) return bm.empty(el, 'No invoices in this category.', 9);
     el.replaceChildren(...rows.map((r) => tr(r.id, [
-      td(bm.day(r.date), 'bm-nowrap'), td(r.supplier), td(r.category), td(r.description, 'bm-wide'),
-      td(bm.gbp(r.net), 'bm-r'), td(bm.gbp(r.gross), 'bm-r'), td(Number(r.ambiguous_net) ? bm.gbp(r.ambiguous_net) : '', 'bm-r'),
+      td(r.date ? bm.day(r.date) : 'Undated', 'bm-nowrap'), td(r.supplier), td(r.category), td(r.description, 'bm-wide'),
+      td(Number(r.net) ? bm.gbp(r.net) : '', 'bm-r'), td(Number(r.gross) ? bm.gbp(r.gross) : '', 'bm-r'), td(Number(r.ambiguous_net) ? bm.gbp(r.ambiguous_net) : '', 'bm-r'), td(Number(r.road_net) ? bm.gbp(r.road_net) : '', 'bm-r'),
       tdLink(r.link, 'Open')
     ])));
   });
   dash.draw('upcoming-body', (el) => {
-    const rows = bm.ready(el, 'upcoming', 8);
+    const rows = bm.ready(el, 'upcoming', 9);
     if (!rows) return;
-    if (!rows.length) return bm.empty(el, 'No quotes, statements or unpaid items found yet.', 8);
+    if (!rows.length) return bm.empty(el, 'No unpaid invoices, quotes or expected costs found yet.', 9);
     el.replaceChildren(...rows.map((r) => {
       const status = bm.el('td', 'bm-td'); status.append(bm.pill(r.status));
-      return tr(r.id, [td(r.supplier), td(r.item, 'bm-wide'), td(bm.gbp(r.amount), 'bm-r'), td(r.basis), status, td(bm.day(r.date), 'bm-nowrap'), td(r.certainty), tdLink(r.link, 'Open')]);
+      return tr(r.id, [status, td(r.supplier), td(r.item, 'bm-wide'), td(r.amount === null || r.amount === undefined ? 'No price yet' : bm.gbp(r.amount), 'bm-r'), td(r.basis), td(r.due ? bm.day(r.due) : '', 'bm-nowrap'), td(r.in_ledger), td(r.detail, 'bm-wide'), tdLink(r.link, 'Open')]);
     }));
   });
   dash.draw('events-body', (el) => {
@@ -683,6 +694,7 @@
         {text: r.decision_date ? bm.day(r.decision_date) : '', field: 'decision_date', cls: 'bm-meta', prefix: 'Decided '},
         {text: r.officer, field: 'officer', cls: 'bm-meta', prefix: 'Officer: '},
         {text: r.status_now, field: 'status_now'},
+        {text: r.conditions, field: 'conditions', cls: 'bm-meta', prefix: 'Reasons or conditions: '},
         {text: r.next_action, field: 'next_action', cls: 'bm-next', prefix: 'Next: '}
       ])));
   });
@@ -717,12 +729,12 @@
   });
   dash.draw('drawings-count', (el) => { const rows = drawingRows(); const all = bm.rows('drawings'); el.textContent = rows && all ? fmt0(rows.length) + ' of ' + fmt0(all.length) : '—'; });
   dash.draw('drawings-body', (el) => {
-    if (!bm.ready(el, 'drawings', 9)) return;
+    if (!bm.ready(el, 'drawings', 10)) return;
     const rows = drawingRows().slice().sort((a, b) => String(b.date).localeCompare(String(a.date)) || String(a.number).localeCompare(String(b.number)));
-    if (!rows.length) return bm.empty(el, 'No drawings match.', 9);
+    if (!rows.length) return bm.empty(el, 'No drawings match.', 10);
     el.replaceChildren(...rows.map((r) => tr(r.id, [
       td(r.number, 'bm-nowrap'), td(r.title, 'bm-wide'), td(r.revision, 'bm-nowrap'), td(bm.day(r.date), 'bm-nowrap'),
-      td(r.issued_by), td(r.purpose), td(r.relates_to), td(r.current), tdLink(r.link, 'Open')
+      td(r.relates_to), td(r.purpose), td(r.status), td(r.change_note, 'bm-wide'), td(r.current), tdLink(r.link, 'Open')
     ])));
   });
   document.querySelectorAll('#current-only').forEach((box) => box.addEventListener('change', () => { dash.draw('drawings-body'); dash.draw('drawings-count'); }));

@@ -5,6 +5,9 @@ S=os.path.join(ROOT,'private','research','')
 d=json.load(open(S+'costs.json'))
 rows=[]
 src=d['rows']+d['burford_road_labour_not_counted']
+extra=os.path.join(S,'extra_costs.json')
+if os.path.exists(extra):
+    src+=json.load(open(extra))['rows']  # costs evidenced by email receipts, not Dext
 src.sort(key=lambda r:(r['invoice_date'] or '9999', r['supplier']))
 for i,r in enumerate(src,1):
     note=''
@@ -26,7 +29,7 @@ for i,r in enumerate(src,1):
       'evidence':r.get('site_evidence') or '',
       'link':r.get('web_url') or '',
     })
-meta=[{'label':'Read from','value':'Dext Prepare backups in OneDrive: Parkway_Developments_Dorset/Costs/2026 (83 documents matching Burford or the postcode, read in full)'},
+meta=[{'label':'Read from','value':'Dext Prepare invoice backups in OneDrive (83 documents matching Burford or the postcode, read in full), plus planning and council fee receipts from email'},
       {'label':'Read on','value':'30 December 2026'},
       {'label':'Counting rule','value':'net = part of the invoice the document itself ties to Burford Close. ambiguous_net = lines marked only "Burford", split days, or invoices showing only the company address. road_net = labour days written as "Burford Road".'}]
 json.dump({'rows':rows,'meta':meta},open(os.path.join(ROOT,'private','data','costs.json'),'w'),indent=1)
